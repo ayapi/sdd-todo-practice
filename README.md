@@ -41,6 +41,32 @@ npm run todo -- list
 - 完了したものを一覧から隠す (オプションで出す)
 - 優先度を 3 段階で付ける
 
+## 3 周目: 同時に並べて作る (git worktree)
+
+2 つの機能を、別々の作業フォルダで 2 つの Claude Code に同時に作らせます。
+
+```
+# このフォルダ (main) から、作業フォルダを 2 つ作る
+git worktree add ../todo-due -b feature/due
+git worktree add ../todo-priority -b feature/priority
+
+# それぞれのフォルダで Claude Code を起動し、別々の機能の仕様から始める
+#   ../todo-due      : /kiro:spec-init "ToDo に期限日を付け、一覧で期限切れを目立たせる"
+#   ../todo-priority : /kiro:spec-init "ToDo に優先度を 3 段階で付け、一覧を優先度順に並べる"
+
+# 終わったら main に戻って順に取り込む (2 つ目は ぶつかったところを直す)
+git merge feature/due
+git merge feature/priority
+
+# 片付け
+git worktree list
+git worktree remove ../todo-due
+git worktree remove ../todo-priority
+```
+
+- 2 つとも一覧の表示を触るので、取り込むときにぶつかりやすい。ぶつかったら、どちらの仕様に合わせるかを人が決めて、AI に直させる
+- 実際の開発では、ぶつかりにくいように共通の土台を先に作り、機能ごとに触るファイルを分けておく
+
 ## 困ったとき
 
 - AI が勝手に先へ進もうとしたら止めて、「この段の承認はまだ」と伝える
