@@ -1,0 +1,12 @@
+{
+  "name": "todo-practice",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "仕様駆動開発の練習用 ToDo CLI",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "test": "node --test",
+    "todo": "node src/cli.ts"
+  }
+}
